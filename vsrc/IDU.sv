@@ -94,9 +94,9 @@ module IDU (
             if (funct7 == 7'b0000000) alu_sel = 5'b01000; // SRLI
           end
           default: begin
-            `ifndef SYNTHESIS
+// synthesis translate_off
               $display("Invalid instruction funct3: I-Type");
-            `endif
+// synthesis translate_on
           end
         endcase
       end
@@ -111,9 +111,9 @@ module IDU (
             wr_gpr_sel   = 2'b10;
           end
           default: begin
-            `ifndef SYNTHESIS
+// synthesis translate_off
               $display("Invalid instruction funct3: I-type");
-            `endif
+// synthesis translate_on
           end
         endcase
       end
@@ -125,72 +125,72 @@ module IDU (
             if (funct7 == 7'b0000000) alu_sel = 5'b00000; // ADD
             else if (funct7 == 7'b0100000) alu_sel = 5'b00010; // SUB
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b011: begin
             if (funct7 == 7'b0) alu_sel = 5'b01001; // SLTU
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b010: begin
             if (funct7 == 7'b0) alu_sel = 5'b01010; //  SLT
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b100: begin
             if (funct7 == 7'b0) alu_sel = 5'b00011;  // XOR
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b110: begin
             if (funct7 == 7'b0) alu_sel = 5'b00100;  // OR
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b111: begin
             if (funct7 == 7'b0) alu_sel = 5'b00101;  // AND
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b001: begin
             if (funct7 == 7'b0) alu_sel = 5'b00110;  // SLL
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           3'b101: begin
             if (funct7 == 7'b0100000) alu_sel = 5'b00111;  // SRA
             else if (funct7 == 7'b0000000) alu_sel = 5'b01000;  // SRL
             else begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct7: R-type, funct3 = %b", funct3);
-              `endif
+// synthesis translate_on
             end
           end
           default: begin
-              `ifndef SYNTHESIS
+// synthesis translate_off
                 $display("Invalid instruction funct3: R-type");
-              `endif
+// synthesis translate_on
           end
         endcase
       end
@@ -226,9 +226,9 @@ module IDU (
           mem_op  = 4'b1111;
         end
         else begin
-          `ifndef SYNTHESIS
+// synthesis translate_off
             $display("Invalid instruction funct3: S-type");
-          `endif
+// synthesis translate_on
         end
       end
       7'b0000011: begin
@@ -257,9 +257,9 @@ module IDU (
           mem_op = 4'b1100;
         end
         else begin
-          `ifndef SYNTHESIS
+// synthesis translate_off
             $display("Invalid instruction funct3: I-Type");
-          `endif
+// synthesis translate_on
         end
       end
       7'b1101111: begin // JAL
@@ -284,9 +284,9 @@ module IDU (
         else if (funct3 == 3'b101)  alu_sel = 5'b01110;       // BGE
         else if (funct3 == 3'b111)  alu_sel = 5'b01111;       // BGEU
         else begin
-          `ifndef SYNTHESIS
+// synthesis translate_off
             $display("Invalid instruction funct3: B-Type");
-          `endif
+// synthesis translate_on
         end
       end
       7'b1110011: begin
@@ -323,16 +323,16 @@ module IDU (
           wr_gpr_sel  = 2'b11;
         end
         else begin
-          `ifndef SYNTHESIS
+// synthesis translate_off
             $display("Invalid instruction with opcode = 7'b110011");
-          `endif
+// synthesis translate_on
         end
       end
       default: begin
         if(valid_instr) begin
-          `ifndef SYNTHESIS
+// synthesis translate_off
             $display("Invalid instruction opcode");
-          `endif
+// synthesis translate_on
         end
       end
     endcase

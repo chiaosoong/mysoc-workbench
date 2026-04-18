@@ -58,6 +58,7 @@ import soc_params::*;
   end
 
   logic mem_ren;  // mem read enable
+  logic mem_valid_rd;
   always_comb begin
     r_next_state = r_current_state;
     araddr       = reg_araddr;
@@ -85,7 +86,6 @@ import soc_params::*;
   end
   // RVALID is asserted one clocl cycle after entering R_RDATA
   // Because mem read is synchronous
-  logic mem_valid_rd;
   always_ff @(posedge ACLK) begin
     if (!ARESETn) mem_valid_rd <= 1'b0;
     else  mem_valid_rd <= (r_current_state == R_RDATA) ? 1'b1 : 1'b0;
@@ -124,6 +124,7 @@ import soc_params::*;
   end
 
   logic mem_wen;  // mem write enable
+  logic mem_valid_wr;
   always_comb begin
     w_next_state = w_current_state;
     axi_s.awready = 1'b0;
@@ -185,7 +186,6 @@ import soc_params::*;
   end
   // BVALID is asserted one clocl cycle after entering W_WRESP
   // Because mem write is synchronous
-  logic mem_valid_wr;
   always_ff @(posedge ACLK) begin
     if (!ARESETn) mem_valid_wr <= 1'b0;
     else  mem_valid_wr <= (w_current_state == W_WRESP) ? 1'b1 : 1'b0;
@@ -195,8 +195,7 @@ import soc_params::*;
 //--------------------------------------------------
 // Block RAM on Nexys4 as main RAM
 //--------------------------------------------------
-  //(* ram_style = "block" *) logic [31:0] block_mem [0:MRAM_DEPTH -1];
-  logic [DWIDTH-1:0] block_mem [0:MRAM_DEPTH -1]; // 256 KB
+  (* ram_style = "block" *) logic [DWIDTH-1:0] block_mem [0:MRAM_DEPTH -1]; // 256 KB
 
 //--------------------------------------------------
 // RAM read operation

@@ -1,0 +1,24 @@
+0.7
+2020.2
+May 22 2024
+19:03:11
+C:/mysoc-workbench/Vivado/NPC/NPC.sim/sim_1/behav/xsim/glbl.v,1708598507,verilog,,,,glbl,,uvm,,,,,,
+C:/mysoc-workbench/sim/TB_TOP.sv,1776535482,systemVerilog,,,,TB_TOP,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/AXI4_LITE_M.sv,1776530789,systemVerilog,,C:/mysoc-workbench/vsrc/pkg/soc_params.sv,,AXI4_LITE_M,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/BOOT_ROM_AXI4_S.sv,1776535462,systemVerilog,,C:/mysoc-workbench/vsrc/CSR.sv,,BOOT_ROM_AXI4_S,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/CSR.sv,1776530317,systemVerilog,,C:/mysoc-workbench/vsrc/DP_RAM_AXI4_S.sv,,CSR,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/DP_RAM_AXI4_S.sv,1776535258,systemVerilog,,C:/mysoc-workbench/vsrc/EXU.sv,,DP_RAM_AXI4_S,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/EXU.sv,1776530317,systemVerilog,,C:/mysoc-workbench/vsrc/FP_ARBITER.sv,,EXU,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/FP_ARBITER.sv,1776530317,systemVerilog,,C:/mysoc-workbench/vsrc/GPR.sv,,FP_ARBITER,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/GPR.sv,1776530325,systemVerilog,,C:/mysoc-workbench/vsrc/IDU.sv,,GPR,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/IDU.sv,1776533760,systemVerilog,,C:/mysoc-workbench/vsrc/IFU.sv,,IDU,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/IFU.sv,1776530789,systemVerilog,,C:/mysoc-workbench/vsrc/LED_AXI4_S.sv,,IFU,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/LED_AXI4_S.sv,1776534913,systemVerilog,,C:/mysoc-workbench/vsrc/LSU.sv,,LED_AXI4_S,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/LSU.sv,1776530317,systemVerilog,,C:/mysoc-workbench/vsrc/RR_ARBITER.sv,,LSU,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/RR_ARBITER.sv,1776530789,systemVerilog,,C:/mysoc-workbench/vsrc/UART_AXI4_S.sv,,RR_ARBITER,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/UART_AXI4_S.sv,1776533835,systemVerilog,,C:/mysoc-workbench/vsrc/WBU.sv,,UART_AXI4_S,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/WBU.sv,1776530325,systemVerilog,,C:/mysoc-workbench/vsrc/XBAR_ARBITER_WRAPPER.sv,,WBU,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/XBAR_ARBITER_WRAPPER.sv,1776530325,systemVerilog,,C:/mysoc-workbench/vsrc/if/axi4_if.sv,,XBAR_ARBITER_WRAPPER,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/if/axi4_if.sv,1776533035,systemVerilog,,C:/mysoc-workbench/vsrc/top.sv,,axi4_if,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/pkg/soc_params.sv,1776535901,systemVerilog,C:/mysoc-workbench/sim/TB_TOP.sv;C:/mysoc-workbench/vsrc/BOOT_ROM_AXI4_S.sv;C:/mysoc-workbench/vsrc/DP_RAM_AXI4_S.sv;C:/mysoc-workbench/vsrc/LED_AXI4_S.sv;C:/mysoc-workbench/vsrc/UART_AXI4_S.sv;C:/mysoc-workbench/vsrc/XBAR_ARBITER_WRAPPER.sv;C:/mysoc-workbench/vsrc/top.sv,C:/mysoc-workbench/vsrc/BOOT_ROM_AXI4_S.sv,,soc_params,,uvm,,,,,,
+C:/mysoc-workbench/vsrc/top.sv,1776535846,systemVerilog,,C:/mysoc-workbench/sim/TB_TOP.sv,,top,,uvm,,,,,,

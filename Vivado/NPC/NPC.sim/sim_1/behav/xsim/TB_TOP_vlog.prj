@@ -1,0 +1,27 @@
+# compile verilog/system verilog design source files
+sv xil_defaultlib  \
+"../../../../../../vsrc/AXI4_LITE_M.sv" \
+"../../../../../../vsrc/pkg/soc_params.sv" \
+"../../../../../../vsrc/BOOT_ROM_AXI4_S.sv" \
+"../../../../../../vsrc/CSR.sv" \
+"../../../../../../vsrc/DP_RAM_AXI4_S.sv" \
+"../../../../../../vsrc/EXU.sv" \
+"../../../../../../vsrc/FP_ARBITER.sv" \
+"../../../../../../vsrc/GPR.sv" \
+"../../../../../../vsrc/IDU.sv" \
+"../../../../../../vsrc/IFU.sv" \
+"../../../../../../vsrc/LED_AXI4_S.sv" \
+"../../../../../../vsrc/LSU.sv" \
+"../../../../../../vsrc/RR_ARBITER.sv" \
+"../../../../../../vsrc/UART_AXI4_S.sv" \
+"../../../../../../vsrc/WBU.sv" \
+"../../../../../../vsrc/XBAR_ARBITER_WRAPPER.sv" \
+"../../../../../../vsrc/if/axi4_if.sv" \
+"../../../../../../vsrc/top.sv" \
+"../../../../../../sim/TB_TOP.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

@@ -55,6 +55,7 @@ import soc_params::*;
   end
 
   logic mem_ren;  // mem read enable
+  logic mem_valid_rd;
   always_comb begin
     r_next_state = r_current_state;
     araddr       = reg_araddr;
@@ -82,7 +83,6 @@ import soc_params::*;
   end
   // RVALID is asserted one clocl cycle after entering R_RDATA
   // Because mem read is synchronous
-  logic mem_valid_rd;
   always_ff @(posedge ACLK) begin
     if (!ARESETn) mem_valid_rd <= 1'b0;
     else  mem_valid_rd <= (r_current_state == R_RDATA) ? 1'b1 : 1'b0;
@@ -91,8 +91,12 @@ import soc_params::*;
 //--------------------------------------------------
 // Block RAM on Nexys4 as boot ROM
 //--------------------------------------------------
-  //(* ram_style = "block" *) logic [31:0] boot_rom [0:BROM_DEPTH -1];
-  logic [DWIDTH-1:0] boot_rom [0:BROM_DEPTH -1]; // 256 KB
+  (* ram_style = "block" *) logic [DWIDTH-1:0] boot_rom [0:BROM_DEPTH -1]; // 256 KB
+  localparam MEMFILE = "boot.mem";
+  // Load boot program into boot ROM
+  initial begin
+    $readmemh(MEMFILE, boot_rom);
+  end
 
 //--------------------------------------------------
 // ROM read operation
@@ -102,7 +106,7 @@ import soc_params::*;
   always_ff @(posedge ACLK) begin
     if (!ARESETn)  axi_s.rdata <= NOP; // NOP = addi x0,x0,0
     else if (mem_ren) begin
-      axi_s.rdata <= block_mem[rd_pa]; // read from PMEM
+      axi_s.rdata <= boot_rom[rd_pa]; // read from PMEM
     end
   end
 endmodule

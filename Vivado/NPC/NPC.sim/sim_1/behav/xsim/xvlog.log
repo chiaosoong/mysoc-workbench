@@ -1,0 +1,36 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/AXI4_LITE_M.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AXI4_LITE_M
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/pkg/soc_params.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/BOOT_ROM_AXI4_S.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module BOOT_ROM_AXI4_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/CSR.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module CSR
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/DP_RAM_AXI4_S.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module DP_RAM_AXI4_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/EXU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module EXU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/FP_ARBITER.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module FP_ARBITER
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/GPR.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module GPR
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/IDU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module IDU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/IFU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module IFU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/LED_AXI4_S.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module LED_AXI4_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/LSU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module LSU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/RR_ARBITER.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module RR_ARBITER
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/UART_AXI4_S.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module UART_AXI4_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/WBU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module WBU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/XBAR_ARBITER_WRAPPER.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module XBAR_ARBITER_WRAPPER
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/if/axi4_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/vsrc/top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/mysoc-workbench/sim/TB_TOP.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module TB_TOP

@@ -63,6 +63,7 @@ import soc_params::*;
   end
 
   logic mem_wen;  // mem write enable
+  logic mem_valid_wr;
   always_comb begin
     w_next_state = w_current_state;
     axi_s.awready = 1'b0;
@@ -124,7 +125,6 @@ import soc_params::*;
   end
   // BVALID is asserted one clocl cycle after entering W_WRESP
   // Because mem write is synchronous
-  logic mem_valid_wr;
   always_ff @(posedge ACLK) begin
     if (!ARESETn) mem_valid_wr <= 1'b0;
     else  mem_valid_wr <= (w_current_state == W_WRESP) ? 1'b1 : 1'b0;
@@ -139,11 +139,11 @@ import soc_params::*;
       if (awaddr == UART_ADDR) begin
         // synthesis translate_off
         $write("%c", wdata[7:0]);  // print the ASCII data without "\n"
-        // synthesis translate_off
+        // synthesis translate_on
       end else begin
         // synthesis translate_off
         $display("Bad UART Addr");
-        // synthesis translate_off
+        // synthesis translate_on
       end
     end
   end

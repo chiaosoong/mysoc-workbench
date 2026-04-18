@@ -62,7 +62,7 @@ import soc_params::*;
 
   always_ff @(posedge clk) begin
     if (rst)
-      current_pc <= MRAM_BASE;
+      current_pc <= BROM_BASE;
     else
       current_pc <= next_pc;
   end
@@ -260,11 +260,19 @@ import soc_params::*;
   );
 
 //--------------------------------------------------
+// Boot ROM with AXI4 Interface
+//--------------------------------------------------
+  BOOT_ROM_AXI4_S u10_brom(
+    .ACLK     (clk),
+    .ARESETn  (!rst),
+    .axi_s    (rom_axi)
+  );
+
+//--------------------------------------------------
 // EBREAK Implementation
 //--------------------------------------------------
   always_ff @(posedge clk) begin
     if (instr == EBREAK && valid_instr) begin
-      //sim_ebreak(check_code);
 // synthesis translate_off
       $display("[NPC] npc: PC at EBREAK is 0x%08x. Check code is %d", current_pc, check_code);
 // synthesis translate_on

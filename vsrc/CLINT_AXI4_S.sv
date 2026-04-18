@@ -62,6 +62,7 @@ module CLINT_AXI4_S #(
   end
 
   logic mem_ren;  // mem read enable
+  logic mem_valid_rd;
   always_comb begin
     r_next_state = r_current_state;
     araddr       = reg_araddr;
@@ -89,7 +90,6 @@ module CLINT_AXI4_S #(
   end
 // RVALID is asserted one clocl cycle after entering R_RDATA
 // Because mem read is synchronous
-  logic mem_valid_rd;
   always_ff @(posedge ACLK) begin
     if (!ARESETn) mem_valid_rd <= 1'b0;
     else  mem_valid_rd <= (r_current_state == R_RDATA) ? 1'b1 : 1'b0;
