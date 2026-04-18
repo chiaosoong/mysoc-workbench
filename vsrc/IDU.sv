@@ -11,7 +11,6 @@ module IDU (
   output logic [2:0]  csr_idx,           // CSR Regs Index
   output logic        gpr_en,            // GPR Write Enable
   output logic        csr_en,            // CSR Write Enable
-  //output logic        mem_en,            // Memory Write Enable
   output logic [3:0]  mem_op,            // Memory oepration ID
   output logic [31:0] imm,               // Imm
   output logic        is_flow_ctrl,      // Flow Control Flag (branch or Jump)

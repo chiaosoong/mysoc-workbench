@@ -24,13 +24,11 @@ module CLINT_AXI4_S #(
 // Parameters: response and protection types
 //--------------------------------------------------
   localparam RESP_OKAY   = 2'b00;
-  /* verilator lint_off UNUSEDPARAM */
   localparam RESP_EXOKAY = 2'b01;
   localparam RESP_SLVERR = 2'b10;
   localparam RESP_DECERR = 2'b11;
 
   localparam DATA_PROT  = 3'b000;
-  /* verilator lint_on UNUSEDPARAM */
   localparam INSTR_PROT = 3'b100;
 
 //--------------------------------------------------

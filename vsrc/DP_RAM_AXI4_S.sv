@@ -17,13 +17,11 @@ import soc_params::*;
 // Parameters: response and protection types
 //--------------------------------------------------
   localparam RESP_OKAY   = 2'b00;
-/* verilator lint_off UNUSEDPARAM */
   localparam RESP_EXOKAY = 2'b01;
   localparam RESP_SLVERR = 2'b10;
   localparam RESP_DECERR = 2'b11;
 
   localparam DATA_PROT  = 3'b000;
-/* verilator lint_on UNUSEDPARAM */
   localparam INSTR_PROT = 3'b100;
 
 //--------------------------------------------------
@@ -203,9 +201,7 @@ import soc_params::*;
 //--------------------------------------------------
 // RAM read operation
 //--------------------------------------------------
-/* verilator lint_off UNUSEDSIGNAL */
   logic [AWIDTH-1:0] rd_pa;            // physical address
-/* verilator lint_on UNUSEDSIGNAL */
   assign rd_pa = (araddr - MRAM_BASE) >> 2;
   always_ff @(posedge ACLK) begin
     if (!ARESETn)  axi_s.rdata <= NOP; // NOP = addi x0,x0,0
@@ -217,14 +213,11 @@ import soc_params::*;
 //--------------------------------------------------
 // RAM write operation
 //--------------------------------------------------
-/* verilator lint_off UNUSEDSIGNAL */
   logic [AWIDTH-1:0] wr_pa;           // physical address
-/* verilator lint_on UNUSEDSIGNAL */
   integer i;
   assign wr_pa = (awaddr - MRAM_BASE) >> 2;
   always_ff @(posedge ACLK) begin
     if (ARESETn && mem_wen) begin
-      //pmem_write(awaddr, wdata, {{28{1'b0}}, wstrb});
       for (i = 0; i < 4; i++) begin
         if (wstrb[i]) // wdata is aligned in LSU
           block_mem[wr_pa][8*i +: 8] <= wdata[8*i +: 8];

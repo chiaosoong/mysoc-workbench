@@ -10,7 +10,6 @@ interface axi4_if #(
 ) ();
 
   localparam int STRB_WIDTH = DATA_WIDTH / 8;
-/* verilator lint_off UNUSEDSIGNAL */
   logic [ID_WIDTH-1:0]    awid;
   logic [7:0]             awlen;
   logic [2:0]             awsize;
@@ -20,30 +19,24 @@ interface axi4_if #(
   logic [3:0]             awqos;
   logic [3:0]             awregion;
   logic [USER_WIDTH-1:0]  awuser;
-/* verilator lint_on UNUSEDSIGNAL */
   logic [ADDR_WIDTH-1:0]  awaddr;
   logic [2:0]             awprot;
   logic                   awvalid;
   logic                   awready;
 
-/* verilator lint_off UNUSEDSIGNAL */
   logic                   wlast;
   logic [USER_WIDTH-1:0]  wuser;
-/* verilator lint_on UNUSEDSIGNAL */
   logic [STRB_WIDTH-1:0]  wstrb;
   logic [DATA_WIDTH-1:0]  wdata;
   logic                   wvalid;
   logic                   wready;
 
-/* verilator lint_off UNUSEDSIGNAL */
   logic [ID_WIDTH-1:0]    bid;
   logic [USER_WIDTH-1:0]  buser;
-/* verilator lint_on UNUSEDSIGNAL */
   logic [1:0]             bresp;
   logic                   bvalid;
   logic                   bready;
 
-/* verilator lint_off UNUSEDSIGNAL */
   logic [ID_WIDTH-1:0]    arid;
   logic [7:0]             arlen;
   logic [2:0]             arsize;
@@ -53,17 +46,14 @@ interface axi4_if #(
   logic [3:0]             arqos;
   logic [3:0]             arregion;
   logic [USER_WIDTH-1:0]  aruser;
-/* verilator lint_on UNUSEDSIGNAL */
   logic [ADDR_WIDTH-1:0]  araddr;
   logic [2:0]             arprot;
   logic                   arvalid;
   logic                   arready;
 
-/* verilator lint_off UNUSEDSIGNAL */
   logic [ID_WIDTH-1:0]    rid;
   logic                   rlast;
   logic [USER_WIDTH-1:0]  ruser;
-/* verilator lint_on UNUSEDSIGNAL */
   logic [DATA_WIDTH-1:0]  rdata;
   logic [1:0]             rresp;
   logic                   rvalid;

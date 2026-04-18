@@ -21,9 +21,7 @@ module RR_ARBITER #(
 	  new_ptr = ptr;
 	  for(i = 0; i < NR; i++) begin
 		  if (GRT[i])
-      /* verilator lint_off WIDTHTRUNC */
         new_ptr = (i >= NR - 1) ? 0 : i + 1;
-      /* verilator lint_on WIDTHTRUNC */
 	  end
   end
 

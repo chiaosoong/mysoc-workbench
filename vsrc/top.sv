@@ -105,9 +105,7 @@ import soc_params::*;
 //--------------------------------------------------
 // Instruction Fetch Unit
 //--------------------------------------------------
-/* verilator lint_off UNUSEDSIGNAL */
   logic        ifu_rerror;
-/* verilator lint_on UNUSEDSIGNAL */
 
   IFU u0_ifu(
     .axi_m_ifu        (ifu_axi),
@@ -186,10 +184,8 @@ import soc_params::*;
 //--------------------------------------------------
 // Load and Store Unit
 //--------------------------------------------------
-/* verilator lint_off UNUSEDSIGNAL */
   logic        lsu_rerror;
   logic        lsu_werror;
-/* verilator lint_on UNUSEDSIGNAL */
   LSU u4_lsu(
     .axi_m_lsu        (lsu_axi),
     .rerror           (lsu_rerror),

@@ -62,9 +62,7 @@ module IFU
     .M_IWDATA (0),
     .M_IWSTRB (0),
     .M_IAWPROT(0),
-    /* verilator lint_off PINCONNECTEMPTY */
     .M_OWERROR(),
-    /* verilator lint_on PINCONNECTEMPTY */
     // AR channel
     .M_ARREADY(axi_m_ifu.arready),
     .M_ARVALID(axi_m_ifu.arvalid),
@@ -77,24 +75,18 @@ module IFU
     .M_RREADY (axi_m_ifu.rready),
     // AW, W and B channels are disabled in IFU
     .M_AWREADY(0),
-    /* verilator lint_off PINCONNECTEMPTY */
     .M_AWVALID(),
     .M_AWADDR (),
     .M_AWPROT (),
-    /* verilator lint_on PINCONNECTEMPTY */
 
     .M_WREADY (0),
-    /* verilator lint_off PINCONNECTEMPTY */
     .M_WVALID (),
     .M_WDATA  (),
     .M_WSTRB  (),
-    /* verilator lint_on PINCONNECTEMPTY */
 
     .M_BRESP  (0),
     .M_BVALID (0),
-    /* verilator lint_off PINCONNECTEMPTY */
     .M_BREADY ()
-    /* verilator lint_on PINCONNECTEMPTY */
   );
 
 //--------------------------------------------------
