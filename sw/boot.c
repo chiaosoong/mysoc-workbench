@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#define LED_OUT (*(volatile uint32_t*)0x10002000)
+#define LED_OUT (*(volatile uint32_t*)0x10001000)
 
 static void delay(volatile uint32_t n) {
     while (n--) {

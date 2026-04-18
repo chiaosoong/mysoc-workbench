@@ -1,6 +1,6 @@
 /*******************************************************
 * Dual Port RAM with AXI4-Lite Subordinate Interface
-* 1) DP RAM is implemented with DPI-C functions
+* 1) DP RAM is implemented with blcok RAM on Nexys4
 * 1) AXI4-Lite protocol based on FSM
 * 2) Subordinate wait for VALID before asserting READY
 * NOTICE: RRESP is always OKAY
@@ -197,7 +197,7 @@ import soc_params::*;
 //--------------------------------------------------
 // Block RAM on Nexys4 as main RAM
 //--------------------------------------------------
-  //(* ram_style = "block" *) logic [31:0] mem [0:MRAM_DEPTH -1];
+  //(* ram_style = "block" *) logic [31:0] block_mem [0:MRAM_DEPTH -1];
   logic [DWIDTH-1:0] block_mem [0:MRAM_DEPTH -1]; // 256 KB
 
 //--------------------------------------------------

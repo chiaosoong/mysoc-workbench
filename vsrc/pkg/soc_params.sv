@@ -9,16 +9,17 @@ package soc_params;
   localparam AWIDTH = 32; // address width
 
 //--------------------------------------------------
-// Main RAM parameters
+// Main RAM and boot ROM parameters
 //--------------------------------------------------
   localparam MRAM_DEPTH = 32'h0001_0000;  // 2^18 = 256 KB
+  localparam BROM_DEPTH = 32'h0000_1000;  // 2^14 = 16 KB
 
 //--------------------------------------------------
 // Memory Map
 //--------------------------------------------------
-  //localparam BROM_ADDR = 32'h0000_0000; // Boot ROM
+  localparam BROM_BASE = 32'h0000_0000; // Boot ROM
   localparam UART_ADDR = 32'h1000_0000; // UART
   localparam MRAM_BASE = 32'h8000_0000; // Main RAM in BRAM
-  //localparam LED_ADDR  = 32'h1000_1000; // LED
+  localparam LED_OUT   = 32'h1000_1000; // LED
 
 endpackage : soc_params

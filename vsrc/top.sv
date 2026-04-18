@@ -4,8 +4,8 @@
 module top
 import soc_params::*;
 (
-  input clk, rst,
-  output [31:0] pc
+  input               clk, rst,
+  output logic [15:0] led_o
 );
   logic [31:0] instr;
   logic [3:0]  mem_op;
@@ -62,13 +62,15 @@ import soc_params::*;
 
   always_ff @(posedge clk) begin
     if (rst)
-      current_pc <= 32'h8000_0000;
+      current_pc <= MRAM_BASE;
     else
       current_pc <= next_pc;
   end
 
-  assign pc = current_pc;
 
+//--------------------------------------------------
+// Interfaces: AXI4-Lite for RAM and peripherals
+//--------------------------------------------------
   axi4_if #(
     .ADDR_WIDTH(32),
     .DATA_WIDTH(32)
@@ -78,6 +80,11 @@ import soc_params::*;
     .ADDR_WIDTH(32),
     .DATA_WIDTH(32)
   ) lsu_axi();
+
+  axi4_if #(
+    .ADDR_WIDTH(32),
+    .DATA_WIDTH(32)
+  ) rom_axi();
 
   axi4_if #(
     .ADDR_WIDTH(32),
@@ -92,7 +99,7 @@ import soc_params::*;
   axi4_if #(
     .ADDR_WIDTH(32),
     .DATA_WIDTH(32)
-  ) clint_axi();
+  ) led_axi();
 
 
 //--------------------------------------------------
@@ -203,26 +210,28 @@ import soc_params::*;
 //--------------------------------------------------
   assign R_wr_csr = wr_csr_sel ? (R_rs1 | R_csr) : R_rs1;
   CSR u5_csr(
-    .clk(clk),
-    .rst(rst),
-    .wen(csr_en && valid_instr),
-    .pc(current_pc),
-    .is_ecall(is_ecall && valid_instr),
-    .wdata(R_wr_csr),
-    .waddr(csr_idx),
-    .raddr(is_ecall ? 3'b100 : (is_mret ? 3'b101 : csr_idx)),
-    .rdata(R_csr)
+    .clk      (clk),
+    .rst      (rst),
+    .wen      (csr_en && valid_instr),
+    .pc       (current_pc),
+    .is_ecall (is_ecall && valid_instr),
+    .wdata    (R_wr_csr),
+    .waddr    (csr_idx),
+    .raddr    (is_ecall ? 3'b100 : (is_mret ? 3'b101 : csr_idx)),
+    .rdata    (R_csr)
   );
 
 //--------------------------------------------------
 // AXI4-Lite Interface Arbiter and Xbar
 //--------------------------------------------------
-  XBAR_ARBITER_WRAPPER u6_arbiter (
+  XBAR_ARBITER_WRAPPER u6_xbar (
     .ACLK      (clk),
     .ARESETn   (!rst),
     .axi_m_lsu (lsu_axi),
     .axi_m_ifu (ifu_axi),
     .axi_s_ram (ram_axi),
+    .axi_s_rom (rom_axi),
+    .axi_s_led (led_axi),
     .axi_s_uart(uart_axi)
   );
 
@@ -242,6 +251,16 @@ import soc_params::*;
     .ACLK     (clk),
     .ARESETn  (!rst),
     .axi_s    (uart_axi)
+  );
+
+//--------------------------------------------------
+// LED with AXI4 Interface
+//--------------------------------------------------
+  LED_AXI4_S u9_led(
+    .ACLK     (clk),
+    .ARESETn  (!rst),
+    .LED_O    (led_o),
+    .axi_s    (led_axi)
   );
 
 //--------------------------------------------------

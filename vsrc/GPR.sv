@@ -2,7 +2,7 @@
 * General Purpose Register:
 * 16 32-bit registers
 **********************************/
-module GPR #(ADDR_WIDTH = 4, DATA_WIDTH = 32) (
+module GPR #(ADDR_WIDTH = 5, DATA_WIDTH = 32) (
   input clk, rst,
   input [DATA_WIDTH-1:0] wdata,
   input [ADDR_WIDTH-1:0] waddr,

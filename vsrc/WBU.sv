@@ -3,9 +3,7 @@
 * Deals with general purpose registers write and read;
 **********************************/
 module WBU (
-  /* verilator lint_off UNUSEDSIGNAL */
   input [4:0] rd, rs1, rs2,
-  /* verilator lint_on UNUSEDSIGNAL */
   input gpr_en,
   input [1:0] wr_gpr_sel,
   input clk, rst,
@@ -31,17 +29,17 @@ module WBU (
 
   logic wen;
   assign wen = (wr_gpr_sel == LOAD) ? (gpr_en && valid_mem_data) : gpr_en;
-  GPR #(.ADDR_WIDTH(4), .DATA_WIDTH(32))
+  GPR #(.ADDR_WIDTH(5), .DATA_WIDTH(32))
   u_gpr(
-    .clk(clk),
-    .rst(rst),
-    .wdata(wdata),
-    .waddr(rd[3:0]),
-    .raddr1(rs1[3:0]),
-    .raddr2(rs2[3:0]),
-    .wen(wen),
-    .rdata1(R_rs1),
-    .rdata2(R_rs2),
-    .rdata3(check_code)
+    .clk    (clk),
+    .rst    (rst),
+    .wdata  (wdata),
+    .waddr  (rd),
+    .raddr1 (rs1),
+    .raddr2 (rs2),
+    .wen    (wen),
+    .rdata1 (R_rs1),
+    .rdata2 (R_rs2),
+    .rdata3 (check_code)
   );
 endmodule

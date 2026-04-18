@@ -1,0 +1,56 @@
+
+boot.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	80040117          	auipc	sp,0x80040
+   4:	00010113          	mv	sp,sp
+   8:	09c00513          	li	a0,156
+   c:	80000597          	auipc	a1,0x80000
+  10:	ff458593          	addi	a1,a1,-12 # 80000000 <_stack_top+0xfffc0000>
+  14:	80000617          	auipc	a2,0x80000
+  18:	fec60613          	addi	a2,a2,-20 # 80000000 <_stack_top+0xfffc0000>
+
+0000001c <data_copy>:
+  1c:	00c5dc63          	bge	a1,a2,34 <data_copy_done>
+  20:	00052283          	lw	t0,0(a0)
+  24:	0055a023          	sw	t0,0(a1)
+  28:	00450513          	addi	a0,a0,4
+  2c:	00458593          	addi	a1,a1,4
+  30:	fedff06f          	j	1c <data_copy>
+
+00000034 <data_copy_done>:
+  34:	80000517          	auipc	a0,0x80000
+  38:	fcc50513          	addi	a0,a0,-52 # 80000000 <_stack_top+0xfffc0000>
+  3c:	80000597          	auipc	a1,0x80000
+  40:	fc458593          	addi	a1,a1,-60 # 80000000 <_stack_top+0xfffc0000>
+
+00000044 <bss_clear>:
+  44:	00b55863          	bge	a0,a1,54 <bss_done>
+  48:	00052023          	sw	zero,0(a0)
+  4c:	00450513          	addi	a0,a0,4
+  50:	ff5ff06f          	j	44 <bss_clear>
+
+00000054 <bss_done>:
+  54:	008000ef          	jal	ra,5c <main>
+  58:	0000006f          	j	58 <bss_done+0x4>
+
+0000005c <main>:
+  5c:	00100793          	li	a5,1
+  60:	100016b7          	lui	a3,0x10001
+  64:	0007a637          	lui	a2,0x7a
+  68:	000085b7          	lui	a1,0x8
+  6c:	00f6a023          	sw	a5,0(a3) # 10001000 <__data_load_start+0x10000f64>
+  70:	12060713          	addi	a4,a2,288 # 7a120 <__data_load_start+0x7a084>
+  74:	00070513          	mv	a0,a4
+  78:	fff70713          	addi	a4,a4,-1
+  7c:	00051c63          	bnez	a0,94 <main+0x38>
+  80:	00179793          	slli	a5,a5,0x1
+  84:	fff78713          	addi	a4,a5,-1
+  88:	feb762e3          	bltu	a4,a1,6c <main+0x10>
+  8c:	00100793          	li	a5,1
+  90:	fddff06f          	j	6c <main+0x10>
+  94:	00000013          	nop
+  98:	fddff06f          	j	74 <main+0x18>
